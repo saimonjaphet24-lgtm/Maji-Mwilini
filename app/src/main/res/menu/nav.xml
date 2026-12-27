@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/home" android:title="Home" android:icon="@android:drawable/ic_menu_myplaces"/>
+  <item android:id="@+id/insights" android:title="Insights" android:icon="@android:drawable/ic_menu_sort_by_size"/>
+  <item android:id="@+id/reminders" android:title="Reminders" android:icon="@android:drawable/ic_lock_idle_alarm"/>
+  <item android:id="@+id/settings" android:title="Settings" android:icon="@android:drawable/ic_menu_preferences"/>
+</menu>

@@ -1,0 +1,72 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true">
+  <ViewFlipper android:id="@+id/pages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/hello" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView style="@style/H" android:text="Stay Hydrated"/>
+        <TextView android:id="@+id/streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp"/>
+        <Button android:id="@+id/style" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ring / Bottle"/>
+        <com.example.maji.RingView android:id="@+id/ring" android:layout_width="match_parent" android:layout_height="270dp"/>
+        <TextView android:id="@+id/steps" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="8dp"/>
+        <TextView style="@style/H" android:text="Quick Add"/>
+        <GridLayout android:id="@+id/quick" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="3">
+          <Button style="@style/Q" android:tag="150" android:text="150 ml"/>
+          <Button style="@style/Q" android:tag="200" android:text="200 ml"/>
+          <Button style="@style/Q" android:tag="250" android:text="250 ml"/>
+          <Button style="@style/Q" android:tag="350" android:text="350 ml"/>
+          <Button style="@style/Q" android:tag="500" android:text="500 ml"/>
+          <Button style="@style/Q" android:tag="750" android:text="750 ml"/>
+        </GridLayout>
+        <Button android:id="@+id/custom" android:layout_width="match_parent" android:layout_height="60dp" android:text="+ Add Water"/>
+        <Button android:id="@+id/undo" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Undo last"/>
+      </LinearLayout>
+    </ScrollView>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/H" android:text="This week vs last week"/>
+        <com.example.maji.ChartView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="260dp"/>
+        <TextView android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:lineSpacingExtra="6dp" android:paddingTop="16dp" android:paddingBottom="16dp"/>
+        <Button android:id="@+id/share" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Share weekly PDF"/>
+        <TextView style="@style/H" android:paddingTop="20dp" android:text="Steps: last 7 days"/>
+        <com.example.maji.StepChartView android:id="@+id/stepChart" android:layout_width="match_parent" android:layout_height="200dp"/>
+        <Button android:id="@+id/history" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Daily history"/>
+      </LinearLayout>
+    </ScrollView>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/H" android:text="Reminder Schedule"/>
+        <LinearLayout android:id="@+id/times" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        <Button android:id="@+id/addTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="+ Add reminder"/>
+      </LinearLayout>
+    </ScrollView>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/H" android:text="Settings"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="18sp" android:textStyle="bold" android:textColor="#1E7BFF" android:text="Profile"/>
+        <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="56dp" android:hint="Your name" android:inputType="textPersonName"/>
+        <EditText android:id="@+id/weight" android:layout_width="match_parent" android:layout_height="56dp" android:hint="Body weight (kg)" android:inputType="number"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="18sp" android:textStyle="bold" android:textColor="#1E7BFF" android:text="Daily goals"/>
+        <EditText android:id="@+id/waterGoal" android:layout_width="match_parent" android:layout_height="56dp" android:hint="Water goal in ml (empty = from weight)" android:inputType="number"/>
+        <EditText android:id="@+id/stepGoal" android:layout_width="match_parent" android:layout_height="56dp" android:hint="Step goal" android:inputType="number"/>
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="18sp" android:textStyle="bold" android:textColor="#1E7BFF" android:text="Preferences"/>
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/remindersOn" android:layout_width="match_parent" android:layout_height="56dp" android:text="Water reminders"/>
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/stepsOn" android:layout_width="match_parent" android:layout_height="56dp" android:text="Step counting"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="18sp" android:textStyle="bold" android:textColor="#1E7BFF" android:text="Data"/>
+        <Button android:id="@+id/resetToday" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reset today"/>
+        <Button android:id="@+id/resetAll" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Start over (delete all data)"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:textSize="18sp" android:textStyle="bold" android:textColor="#1E7BFF" android:text="About"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Maji Mwilini Mbeya 1.0. Your data stays in this app on your phone. The water goal is a general estimate, not medical advice."/>
+      </LinearLayout>
+    </ScrollView>
+  </ViewFlipper>
+  <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/nav"
+      android:layout_width="match_parent" android:layout_height="wrap_content" app:menu="@menu/nav" app:labelVisibilityMode="labeled"/>
+</LinearLayout>

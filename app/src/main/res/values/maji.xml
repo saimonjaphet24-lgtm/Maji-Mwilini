@@ -1,0 +1,22 @@
+<resources>
+  <style name="Theme.MajiApp" parent="Theme.Material3.Light.NoActionBar">
+    <item name="colorPrimary">#1E7BFF</item>
+    <item name="android:windowBackground">#F0F6FF</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+  <style name="H" parent="">
+    <item name="android:textSize">24sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">#0E1F3D</item>
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:paddingBottom">12dp</item>
+  </style>
+  <style name="Q" parent="Widget.Material3.Button.TonalButton">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">64dp</item>
+    <item name="android:layout_columnWeight">1</item>
+    <item name="android:layout_margin">4dp</item>
+    <item name="cornerRadius">16dp</item>
+  </style>
+</resources>
